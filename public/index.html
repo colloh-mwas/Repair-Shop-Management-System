@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="api-base" content="" />
+  <title>Workshop Console</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" />
+  <style>
+    :root {
+      /* Warm Natural Palette */
+      --bg: #f3f1ed;
+      --bg-2: #ebe8e2;
+      --surface: #ffffff;
+      --surface-2: #faf9f7;
+      --surface-3: #f5f3ef;
+      --border: #e2ded6;
+      --border-2: #d4cfc5;
+      --ink: #1c1917;
+      --ink-2: #44403c;
+      --ink-3: #78716c;
+      --ink-4: #a8a29e;
+
+      /* Sidebar — Deep Espresso */
+      --side-bg: #1c1917;
+      --side-surface: #292524;
+      --side-hover: #332e2b;
+      --side-border: #3a3431;
+      --side-text: #f5f5f4;
+      --side-muted: #a8a29e;
+
+      /* Accent — Terracotta */
+      --accent: #c2410c;
+      --accent-h: #9a3412;
+      --accent-soft: rgba(194, 65, 12, 0.08);
+      --accent-border: rgba(194, 65, 12, 0.25);
+
+      /* Stages */
+      --s-received: #78716c;
+      --s-received-bg: #f5f3ef;
+      --s-received-b: #e2ded6;
+      --s-diagnosing: #4f46e5;
+      --s-diagnosing-bg: #eef2ff;
+      --s-diagnosing-b: #c7d2fe;
+      --s-repairing: #b45309;
+      --s-repairing-bg: #fef3c7;
+      --s-repairing-b: #fde68a;
+      --s-ready: #047857;
+      --s-ready-bg: #d1fae5;
+      --s-ready-b: #a7f3d0;
+      --s-collected: #0f766e;
+      --s-collected-bg: #ccfbf1;
+      --s-collected-b: #99f6e4;
+
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-b: #fecaca;
+
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 4px 12px rgba(28, 25, 23, 0.06);
+      --shadow-lg: 0 12px 32px rgba(28, 25, 23, 0.1);
+      --shadow-xl: 0 24px 64px rgba(28, 25, 23, 0.18);
+
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 20px;
+      --side-w: 248px;
+
+      --font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #141210;
+      --bg-2: #1c1917;
+      --surface: #1c1917;
+      --surface-2: #23201d;
+      --surface-3: #292524;
+      --border: #332e2b;
+      --border-2: #44403c;
+      --ink: #f5f5f4;
+      --ink-2: #d6d3d1;
+      --ink-3: #a8a29e;
+      --ink-4: #78716c;
+
+      --side-bg: #100e0d;
+      --side-surface: #1c1917;
+      --side-hover: #292524;
+      --side-border: #332e2b;
+
+      --accent: #ea580c;
+      --accent-h: #c2410c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+      --accent-border: rgba(234, 88, 12, 0.35);
+
+      --s-received: #a8a29e;
+      --s-received-bg: rgba(168, 162, 158, 0.1);
+      --s-received-b: rgba(168, 162, 158, 0.25);
+      --s-diagnosing: #818cf8;
+      --s-diagnosing-bg: rgba(99, 102, 241, 0.12);
+      --s-diagnosing-b: rgba(129, 140, 248, 0.3);
+      --s-repairing: #fbbf24;
+      --s-repairing-bg: rgba(245, 158, 11, 0.1);
+      --s-repairing-b: rgba(251, 191, 36, 0.28);
+      --s-ready: #34d399;
+      --s-ready-bg: rgba(16, 185, 129, 0.1);
+      --s-ready-b: rgba(52, 211, 153, 0.28);
+      --s-collected: #2dd4bf;
+      --s-collected-bg: rgba(20, 184, 166, 0.1);
+      --s-collected-b: rgba(45, 212, 191, 0.28);
+
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.1);
+      --danger-b: rgba(248, 113, 113, 0.3);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --shadow-xl: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: var(--accent); text-decoration: none; }
+    .mono { font-family: var(--mono); }
+    .num { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 113, 108, 0.3);
+      border-radius: 999px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(120, 113, 108, 0.5); background-clip: padding-box; }
+
+    /* ===== SHELL ===== */
+    .shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* ===== SIDEBAR — DEEP ESPRESSO ===== */
+    .rail {
+      width: var(--side-w);
+      flex-shrink: 0;
+      background: var(--side-bg);
+      color: var(--side-text);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 60;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rail-brand {
+      padding: 22px 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-lockup { display: flex; align-items: center; gap: 11px; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #ea580c, #9a3412);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      box-shadow: 0 4px 16px rgba(234, 88, 12, 0.4);
+    }
+
+    .brand-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--side-muted);
+      margin-top: 2px;
+    }
+
+    .rail-close {
+      display: none;
+      width: 30px; height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--side-border);
+      background: var(--side-surface);
+      color: var(--side-text);
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .rail-nav { padding: 8px 12px; flex: 1; }
+
+    .rail-sec-lbl {
+      padding: 14px 10px 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--side-muted);
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      margin-bottom: 2px;
+      border-radius: 9px;
+      border: 0;
+      background: transparent;
+      color: var(--side-muted);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-btn:hover { background: var(--side-hover); color: var(--side-text); }
+
+    .nav-btn.active {
+      background: var(--side-surface);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .nav-btn.active .nav-icon { color: var(--accent); }
+
+    .nav-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .nav-icon { font-size: 15px; width: 18px; text-align: center; flex-shrink: 0; }
+
+    .stage-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--side-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-btn.active .nav-pill { background: var(--accent); color: #fff; }
+
+    .nav-pill.danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+
+    .rail-foot {
+      padding: 14px 14px 18px;
+      border-top: 1px solid var(--side-border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .operator-card {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--side-surface);
+      border: 1px solid var(--side-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      transition: border-color 0.15s;
+    }
+
+    .operator-card:focus-within { border-color: var(--accent); }
+
+    .operator-card i { color: var(--accent); font-size: 16px; flex-shrink: 0; }
+    .operator-meta { flex: 1; min-width: 0; }
+
+    .operator-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--side-muted);
+      font-weight: 700;
+    }
+
+    .operator-card input {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      padding: 1px 0 0;
+    }
+
+    .rail-links { display: grid; grid-template-columns: 1fr auto; gap: 7px; }
+
+    .rail-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--side-border);
+      background: var(--side-surface);
+      color: var(--side-text);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .rail-link-btn:hover { background: var(--side-hover); border-color: #4a4340; }
+
+    .btn-rail-new {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
+      transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+    }
+
+    .btn-rail-new:hover {
+      background: var(--accent-h);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(194, 65, 12, 0.45);
+    }
+
+    .rail-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 55;
+    }
+
+    .rail-overlay.open { display: block; }
+
+    /* ===== WORKSPACE ===== */
+    .workspace {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    html[data-theme="dark"] .topbar { background: rgba(28, 25, 23, 0.85); }
+
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .menu-toggle {
+      display: none;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      place-items: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .page-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .page-sub {
+      font-size: 12px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      margin-top: 1px;
+    }
+
+    .search-box {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 12px;
+      color: var(--ink-3);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 36px 9px 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .search-box input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .search-box input::placeholder { color: var(--ink-3); }
+
+    .kbd {
+      position: absolute;
+      right: 9px;
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-3);
+      border: 1px solid var(--border-2);
+      background: var(--surface);
+      padding: 1px 6px;
+      border-radius: 5px;
+      pointer-events: none;
+      box-shadow: 0 1px 0 var(--border-2);
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-2);
+      border-color: var(--border-2);
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(194, 65, 12, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-h);
+      border-color: var(--accent-h);
+    }
+
+    .btn-emerald {
+      background: var(--s-ready);
+      border-color: var(--s-ready);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      border-color: var(--danger-b);
+      color: var(--danger);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-3);
+      box-shadow: none;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-3);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; }
+    .btn-icon-sm { width: 28px; height: 28px; padding: 0; border-radius: 7px; }
+
+    /* ===== BANNERS ===== */
+    .alerts-stack {
+      padding: 16px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alerts-stack:empty { display: none; }
+
+    .banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 16px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--danger-b);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner.show { display: flex; }
+
+    .banner-msg { display: flex; align-items: center; gap: 9px; }
+
+    /* ===== STATS ROW — NATURAL CARDS ===== */
+    .stats-row {
+      padding: 16px 24px 0;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 0 0 1px transparent;
+      transition: box-shadow 0.2s;
+      pointer-events: none;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-2);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .stat-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow-md);
+    }
+
+    .stat-card.active::after { box-shadow: inset 0 0 0 1px var(--accent); }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+    }
+
+    .stat-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      background: var(--surface-3);
+      color: var(--ink-2);
+      border: 1px solid var(--border);
+      transition: transform 0.2s;
+    }
+
+    .stat-card:hover .stat-ico { transform: scale(1.05); }
+
+    .stat-ico.terracotta { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .stat-ico.green { background: var(--s-ready-bg); color: var(--s-ready); border-color: var(--s-ready-b); }
+    .stat-ico.teal { background: var(--s-collected-bg); color: var(--s-collected); border-color: var(--s-collected-b); }
+    .stat-ico.red { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-b); }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--ink-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filter-bar {
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .filter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-3);
+      margin-right: 2px;
+    }
+
+    .sel-pill {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      outline: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .sel-pill:hover { border-color: var(--border-2); }
+
+    .sel-pill:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .inp {
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .inp:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ===== CONTENT AREA ===== */
+    .content-area { flex: 1; padding: 0 24px 32px; min-width: 0; }
+
+    /* ===== KANBAN ===== */
+    .board-canvas {
+      background-image: radial-gradient(var(--border) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: var(--r-xl);
+      padding: 6px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(280px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      align-items: start;
+    }
+
+    .col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .col:hover { border-color: var(--border-2); box-shadow: var(--shadow-sm); }
+
+    .col.drag-over {
+      border-color: var(--accent);
+      border-style: dashed;
+      background: var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .col-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border-radius: var(--r-lg) var(--r-lg) 0 0;
+    }
+
+    .col-head-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+    .col-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    .col-name {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .col-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+
+    .col-sum {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .col-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .col-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 44px 14px;
+      border: 1.5px dashed var(--border-2);
+      border-radius: var(--r-md);
+      color: var(--ink-3);
+      font-size: 12.5px;
+      text-align: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .col-empty i { font-size: 24px; opacity: 0.4; }
+
+    /* ===== JOB CARDS ===== */
+    .jcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      cursor: grab;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .jcard:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-2);
+    }
+
+    .jcard:active { cursor: grabbing; }
+
+    .jcard.dragging {
+      opacity: 0.4;
+      transform: rotate(1.5deg) scale(1.02);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .jcard.past-sla {
+      border-color: var(--danger-b);
+      box-shadow: inset 3px 0 0 var(--danger), var(--shadow-sm);
+    }
+
+    .jcard-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+    }
+
+    .jcard-code-wrap { display: flex; align-items: center; gap: 5px; }
+
+    .grip { color: var(--ink-4); opacity: 0.4; font-size: 14px; transition: opacity 0.15s; }
+    .jcard:hover .grip { opacity: 0.9; }
+
+    .code-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .jcard-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
+
+    .jcard-item { display: flex; align-items: flex-start; gap: 10px; }
+
+    .dev-tile {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--ink-2);
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .jcard:hover .dev-tile { background: var(--surface-2); }
+
+    .jcard-model {
+      font-weight: 700;
+      font-size: 13.5px;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+
+    .jcard-serial {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-3);
+      margin-top: 2px;
+    }
+
+    .jcard-issue {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.45;
+    }
+
+    .jcard-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      font-size: 11.5px;
+      color: var(--ink-3);
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .jcard-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .jcard-price {
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .jcard-age {
+      font-size: 10.5px;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .jcard-btns { display: flex; align-items: center; gap: 5px; }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .b-received { background: var(--s-received-bg); color: var(--s-received); border-color: var(--s-received-b); }
+    .b-diagnosing { background: var(--s-diagnosing-bg); color: var(--s-diagnosing); border-color: var(--s-diagnosing-b); }
+    .b-repairing { background: var(--s-repairing-bg); color: var(--s-repairing); border-color: var(--s-repairing-b); }
+    .b-ready { background: var(--s-ready-bg); color: var(--s-ready); border-color: var(--s-ready-b); }
+    .b-collected { background: var(--s-collected-bg); color: var(--s-collected); border-color: var(--s-collected-b); }
+
+    .p-urgent { background: var(--danger); color: #fff; }
+    .p-high { background: var(--s-repairing-bg); color: var(--s-repairing); border-color: var(--s-repairing-b); }
+    .p-normal { background: var(--surface-3); color: var(--ink-3); border-color: var(--border); }
+    .p-low { background: transparent; color: var(--ink-3); border-color: var(--border); }
+
+    .b-sla { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-b); }
+
+    /* ===== TABLE ===== */
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 980px; font-size: 13px; }
+
+    thead th {
+      text-align: left;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      background: var(--surface-2);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr { transition: background 0.12s; }
+    tbody tr:hover { background: var(--surface-2); }
+    tbody tr.row-sla { background: var(--danger-bg); }
+
+    .tbl-item-cell { display: flex; align-items: center; gap: 10px; }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1.5px dashed var(--border-2);
+      border-radius: var(--r-lg);
+      padding: 72px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-ico {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      color: var(--ink-3);
+    }
+
+    /* ===== DRAWER ===== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: var(--shadow-xl);
+      display: flex;
+      flex-direction: column;
+      z-index: 110;
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open { transform: translateX(0); }
+
+    .d-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+
+    .d-title-block { min-width: 0; }
+
+    .d-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .d-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .d-sub { font-size: 12.5px; color: var(--ink-3); margin-top: 3px; }
+
+    .d-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 22px 24px 28px;
+    }
+
+    .d-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .d-foot-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    /* ===== STAGE TRACK ===== */
+    .stage-track {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .stage-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--ink-3);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s;
+    }
+
+    .stage-step:hover { border-color: var(--border-2); color: var(--ink); transform: translateY(-1px); }
+
+    .stage-step.passed {
+      border-color: var(--s-ready-b);
+      background: var(--s-ready-bg);
+      color: var(--s-ready);
+    }
+
+    .stage-step.current {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(194, 65, 12, 0.3);
+    }
+
+    /* ===== COST GRID ===== */
+    .cost-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+
+    .cost-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .cost-tile.total { background: var(--accent-soft); border-color: var(--accent-border); }
+
+    .cost-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+    }
+
+    .cost-num {
+      font-size: 18px;
+      font-weight: 700;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cost-tile.total .cost-num { color: var(--accent); }
+
+    /* ===== TABS ===== */
+    .d-tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--border);
+      margin: 18px 0 20px;
+    }
+
+    .d-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .d-tab:hover { color: var(--ink); }
+    .d-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .d-tab-count {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--surface-3);
+      border: 1px solid var(--border);
+      padding: 0 7px;
+      border-radius: 999px;
+      color: var(--ink-3);
+    }
+
+    .d-tab.active .d-tab-count {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* ===== INFO GRID ===== */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      font-size: 13px;
+    }
+
+    .info-row { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+    .info-k {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .info-v { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+
+    /* ===== TIMELINE ===== */
+    .note-composer {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 20px;
+    }
+
+    .note-composer-row {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      margin-top: 10px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .vis-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .tl {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-left: 22px;
+    }
+
+    .tl::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .tl-node {
+      position: relative;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      transition: border-color 0.15s;
+    }
+
+    .tl-node:hover { border-color: var(--border-2); }
+
+    .tl-node::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px var(--accent-border);
+    }
+
+    .tl-node.priv::before {
+      background: var(--s-repairing);
+      box-shadow: 0 0 0 1px var(--s-repairing-b);
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 9px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .tl-msg { font-size: 13px; color: var(--ink-2); white-space: pre-wrap; line-height: 1.5; }
+
+    .tl-foot {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ===== PARTS ===== */
+    .part-form {
+      display: grid;
+      grid-template-columns: 1.8fr 0.9fr 0.55fr 0.8fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .brief-block {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+      margin-bottom: 12px;
+    }
+
+    .brief-block.warn { border-color: var(--s-repairing-b); background: var(--s-repairing-bg); }
+
+    .brief-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-3);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .brief-text { margin: 0; font-size: 13px; color: var(--ink); white-space: pre-wrap; line-height: 1.5; }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 140;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-xl);
+      width: 100%;
+      max-width: 720px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal > form { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+
+    .m-head {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .m-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .m-head h2 i { color: var(--accent); }
+
+    .m-body { padding: 22px 24px; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+
+    .m-foot {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      justify-content: flex-end;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .form-sec-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 18px 0 11px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .form-sec-lbl:first-of-type { margin-top: 0; }
+
+    .fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .fg { display: flex; flex-direction: column; gap: 5px; }
+    .fg.full { grid-column: 1 / -1; }
+    .fg label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+    .fg input, .fg select, .fg textarea {
+      padding: 9px 11px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      outline: none;
+      font-size: 13px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .fhint { font-size: 11.5px; color: var(--ink-3); }
+
+    .ferr {
+      display: none;
+      align-items: center;
+      gap: 9px;
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-b);
+      color: var(--danger);
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .ferr.show { display: flex; }
+
+    /* ===== TOASTS ===== */
+    .toasts {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 220;
+      max-width: 360px;
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #1c1917;
+      color: #f5f5f4;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid #3a3431;
+      animation: toastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .toast.ok i { color: #34d399; }
+    .toast.err i { color: #f87171; }
+    .toast.info i { color: #fb923c; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1180px) {
+      .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 980px) {
+      .rail { position: fixed; top: 0; left: 0; transform: translateX(-100%); }
+      .rail.open { transform: translateX(0); }
+      .rail-close { display: grid; }
+      .menu-toggle { display: grid; }
+      .topbar { padding: 0 16px; }
+      .alerts-stack, .filter-bar, .content-area { padding-left: 16px; padding-right: 16px; }
+      .stats-row { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media (max-width: 720px) {
+      .search-box { display: none; }
+      .page-sub { display: none; }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fgrid, .info-grid, .cost-grid, .part-form { grid-template-columns: 1fr; }
+      .stage-track { grid-template-columns: repeat(3, 1fr); }
+      .btn-label-hide { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="rail-overlay" id="railOverlay"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="rail" id="sidebar" aria-label="Workshop navigation">
+      <div class="rail-brand">
+        <div class="brand-lockup">
+          <div class="brand-mark"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></div>
+          <div>
+            <div class="brand-name">FixDesk</div>
+            <div class="brand-tag">Workshop Console</div>
+          </div>
+        </div>
+        <button type="button" class="rail-close" id="railCloseBtn" aria-label="Close navigation">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="rail-nav">
+        <div class="rail-sec-lbl">Workspace</div>
+        <button type="button" class="nav-btn active" data-nav-view="board">
+          <span class="nav-left">
+            <i class="bi bi-columns-gap nav-icon" aria-hidden="true"></i>
+            <span>Service Board</span>
+          </span>
+          <span class="nav-pill" id="pillActive">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="table">
+          <span class="nav-left">
+            <i class="bi bi-list-ul nav-icon" aria-hidden="true"></i>
+            <span>All Active Jobs</span>
+          </span>
+          <span class="nav-pill" id="pillAllActive">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-view="collected">
+          <span class="nav-left">
+            <i class="bi bi-archive nav-icon" aria-hidden="true"></i>
+            <span>Collected Archive</span>
+          </span>
+          <span class="nav-pill" id="pillCollected">—</span>
+        </button>
+
+        <div class="rail-sec-lbl">Stage Queues</div>
+        <button type="button" class="nav-btn" data-nav-stage="received">
+          <span class="nav-left">
+            <span class="stage-dot" style="background: var(--s-received);"></span>
+            <span>Received</span>
+          </span>
+          <span class="nav-pill" id="pillRec">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-stage="diagnosing">
+          <span class="nav-left">
+            <span class="stage-dot" style="background: var(--s-diagnosing);"></span>
+            <span>Diagnosing</span>
+          </span>
+          <span class="nav-pill" id="pillDiag">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-stage="repairing">
+          <span class="nav-left">
+            <span class="stage-dot" style="background: var(--s-repairing);"></span>
+            <span>Repairing</span>
+          </span>
+          <span class="nav-pill" id="pillRep">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-nav-stage="ready">
+          <span class="nav-left">
+            <span class="stage-dot" style="background: var(--s-ready);"></span>
+            <span>Ready for Pickup</span>
+          </span>
+          <span class="nav-pill" id="pillRdy">0</span>
+        </button>
+        <button type="button" class="nav-btn" id="navSlaBtn">
+          <span class="nav-left">
+            <i class="bi bi-exclamation-triangle-fill nav-icon" style="color: #f87171;" aria-hidden="true"></i>
+            <span>Past Estimate</span>
+          </span>
+          <span class="nav-pill danger" id="pillSla">0</span>
+        </button>
+      </div>
+
+      <div class="rail-foot">
+        <div style="padding: 0 2px 2px;">
+          <button type="button" class="btn-rail-new" id="newJobBtn">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i>
+            <span>New Job Card</span>
+          </button>
+        </div>
+
+        <label class="operator-card" title="Recorded as changed_by (X-Actor header)">
+          <i class="bi bi-person-circle" aria-hidden="true"></i>
+          <div class="operator-meta">
+            <div class="operator-lbl">Signed-In Staff</div>
+            <input id="actorInput" maxlength="60" placeholder="front.desk" />
+          </div>
+        </label>
+
+        <div class="rail-links">
+          <a class="rail-link-btn" id="publicPortalLink" href="track.html" target="_blank" rel="noopener">
+            <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+            <span>Public Portal</span>
+          </a>
+          <button type="button" class="rail-link-btn" id="themeBtn" aria-label="Toggle color theme" style="width: 40px; padding: 0;">
+            <i class="bi bi-moon-stars" id="themeIcon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- WORKSPACE -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Open menu">
+            <i class="bi bi-list" aria-hidden="true"></i>
+          </button>
+          <div>
+            <div class="page-title" id="pageTitle">Service Board</div>
+            <div class="page-sub" id="pageSubtitle">Loading workshop tickets...</div>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" id="searchInp" placeholder="Search ticket, customer, model, serial, issue..." aria-label="Search tickets" />
+          <span class="kbd">/</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-icon" id="refreshBtn" title="Refresh board" aria-label="Refresh board">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="btn" id="exportBtn">
+            <i class="bi bi-download" aria-hidden="true"></i>
+            <span class="btn-label-hide">Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="alerts-stack">
+        <div class="banner" id="apiBanner">
+          <span class="banner-msg">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span id="apiErrText"></span>
+          </span>
+          <button type="button" class="btn btn-sm" id="retryBtn">
+            <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Retry
+          </button>
+        </div>
+
+        <div class="banner" id="slaBanner">
+          <span class="banner-msg">
+            <i class="bi bi-clock-history" aria-hidden="true"></i>
+            <span id="slaText"></span>
+          </span>
+          <button type="button" class="btn btn-sm btn-danger" id="slaFilterBtn">Review Overdue</button>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <section class="stats-row" aria-label="Shop telemetry">
+        <button type="button" class="stat-card" data-metric="active">
+          <div class="stat-top">
+            <span class="stat-label">Active Bench</span>
+            <div class="stat-ico terracotta"><i class="bi bi-tools" aria-hidden="true"></i></div>
+          </div>
+          <div class="stat-value num" id="kActive">—</div>
+          <div class="stat-sub" id="kUrgent">0 urgent priority</div>
+        </button>
+
+        <button type="button" class="stat-card" data-metric="ready">
+          <div class="stat-top">
+            <span class="stat-label">Ready Value</span>
+            <div class="stat-ico green"><i class="bi bi-clipboard-check" aria-hidden="true"></i></div>
+          </div>
+          <div class="stat-value num" id="kRdyVal">—</div>
+          <div class="stat-sub" id="kRdy">0 awaiting pickup</div>
+        </button>
+
+        <button type="button" class="stat-card" data-metric="collected">
+          <div class="stat-top">
+            <span class="stat-label">Collected Rev.</span>
+            <div class="stat-ico teal"><i class="bi bi-wallet2" aria-hidden="true"></i></div>
+          </div>
+          <div class="stat-value num" id="kRev">—</div>
+          <div class="stat-sub">All-time closed</div>
+        </button>
+
+        <button type="button" class="stat-card" data-metric="board">
+          <div class="stat-top">
+            <span class="stat-label">Turnaround</span>
+            <div class="stat-ico"><i class="bi bi-speedometer2" aria-hidden="true"></i></div>
+          </div>
+          <div class="stat-value num" id="kTurn">—</div>
+          <div class="stat-sub">Average cycle time</div>
+        </button>
+
+        <button type="button" class="stat-card" data-metric="sla">
+          <div class="stat-top">
+            <span class="stat-label">SLA Overdue</span>
+            <div class="stat-ico red"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i></div>
+          </div>
+          <div class="stat-value num" id="kSla">0</div>
+          <div class="stat-sub">Past estimated time</div>
+        </button>
+      </section>
+
+      <!-- FILTERS -->
+      <div class="filter-bar">
+        <div class="filter-group">
+          <span class="filter-label"><i class="bi bi-sliders" aria-hidden="true"></i> Filter</span>
+          <select id="deviceSel" class="sel-pill" aria-label="Filter by device type">
+            <option value="all">All Devices</option>
+            <option value="phone">Phone</option>
+            <option value="laptop">Laptop</option>
+            <option value="tablet">Tablet</option>
+            <option value="vehicle">Vehicle</option>
+            <option value="console">Console</option>
+            <option value="appliance">Appliance</option>
+            <option value="other">Other</option>
+          </select>
+          <select id="prioSel" class="sel-pill" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="normal">Normal</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="techSel" class="sel-pill" aria-label="Filter by technician">
+            <option value="all">All Technicians</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <select id="sortSel" class="sel-pill" aria-label="Sort tickets">
+            <option value="board">Sort: SLA &amp; Priority</option>
+            <option value="due">Sort: Due Soonest</option>
+            <option value="newest">Sort: Newest First</option>
+            <option value="cost">Sort: Highest Total</option>
+            <option value="ticket">Sort: Ticket Code</option>
+          </select>
+          <button type="button" class="btn btn-sm btn-ghost" id="resetBtn">
+            <i class="bi bi-x-circle" aria-hidden="true"></i> Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- CONTENT -->
+      <main class="content-area">
+        <div class="board-canvas" id="boardCanvas">
+          <div id="boardView" class="board"></div>
+        </div>
+
+        <div id="tableView" class="table-card hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticket</th>
+                <th>Item &amp; Identifier</th>
+                <th>Stage</th>
+                <th>Priority</th>
+                <th>Customer</th>
+                <th>Technician</th>
+                <th>Est. Ready</th>
+                <th style="text-align: right;">Total</th>
+                <th style="text-align: right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <div class="empty-ico"><i class="bi bi-inbox" aria-hidden="true"></i></div>
+          <div style="font-weight: 700; font-size: 16px;">No matching job cards</div>
+          <div style="color: var(--ink-3); font-size: 13px;">Try clearing your filters or log a new repair ticket.</div>
+          <button type="button" class="btn btn-primary" id="emptyNewBtn" style="margin-top: 4px;">
+            <i class="bi bi-plus-lg" aria-hidden="true"></i> New Job Card
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="detailDrawer" aria-hidden="true" aria-label="Job card details">
+    <div class="d-head">
+      <div class="d-title-block">
+        <div class="d-eyebrow" id="drawerEyebrow"></div>
+        <h2 class="d-title" id="drawerTitle">Job Card</h2>
+        <div class="d-sub" id="drawerSub"></div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 7px; flex-shrink: 0;">
+        <button type="button" class="btn btn-icon-sm" id="copyTrackBtn" title="Copy public tracking link" aria-label="Copy public tracking link">
+          <i class="bi bi-link-45deg" aria-hidden="true"></i>
+        </button>
+        <a class="btn btn-icon-sm" id="openTrackLink" href="track.html" target="_blank" rel="noopener" title="Open public tracker" aria-label="Open public tracker">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="btn btn-icon-sm" data-close-drawer="1" aria-label="Close drawer">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="d-body" id="drawerBody"></div>
+
+    <div class="d-foot">
+      <button type="button" class="btn btn-danger btn-sm" id="delJobBtn">
+        <i class="bi bi-trash3" aria-hidden="true"></i> Delete Ticket
+      </button>
+      <div class="d-foot-right">
+        <button type="button" class="btn btn-sm" id="editFromDetailBtn">
+          <i class="bi bi-pencil-square" aria-hidden="true"></i> Edit Details
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-close-drawer="1">
+          <i class="bi bi-check-lg" aria-hidden="true"></i> Done
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="jobModal" aria-hidden="true">
+    <div class="modal">
+      <div class="m-head">
+        <h2 id="jobModalTitle">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          <span>New Job Card</span>
+        </h2>
+        <button type="button" class="btn btn-icon-sm" data-close-modal="jobModal" aria-label="Close modal">
+          <i class="bi bi-x-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+      <form id="jobForm">
+        <div class="m-body">
+          <div class="ferr" id="jobFormErr">
+            <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+            <span id="jobFormErrText"></span>
+          </div>
+          <input type="hidden" id="editJobId" />
+
+          <div class="form-sec-lbl"><i class="bi bi-person" aria-hidden="true"></i> Customer Details</div>
+          <div class="fgrid">
+            <div class="fg">
+              <label for="fCust">Customer Name *</label>
+              <input id="fCust" required maxlength="120" placeholder="Jane Mwangi" />
+            </div>
+            <div class="fg">
+              <label for="fPhone">Phone</label>
+              <input id="fPhone" maxlength="40" placeholder="+2547..." />
+            </div>
+            <div class="fg full">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" type="email" maxlength="160" placeholder="customer@example.com" />
+            </div>
+          </div>
+
+          <div class="form-sec-lbl"><i class="bi bi-cpu" aria-hidden="true"></i> Item &amp; Intake</div>
+          <div class="fgrid">
+            <div class="fg">
+              <label for="fDevice">Device Category *</label>
+              <select id="fDevice">
+                <option value="phone">Phone</option>
+                <option value="laptop">Laptop</option>
+                <option value="tablet">Tablet</option>
+                <option value="vehicle">Vehicle</option>
+                <option value="console">Console</option>
+                <option value="appliance">Appliance</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="fModel">Item Model *</label>
+              <input id="fModel" required maxlength="150" placeholder="iPhone 15 Pro, Toyota Fielder..." />
+            </div>
+            <div class="fg">
+              <label for="fSerial">Serial / IMEI / Plate</label>
+              <input id="fSerial" maxlength="80" class="mono" placeholder="Optional identifier" />
+            </div>
+            <div class="fg">
+              <label for="fPrio">Priority</label>
+              <select id="fPrio">
+                <option value="normal">Normal</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label for="fTech">Assigned Technician</label>
+              <input id="fTech" maxlength="100" placeholder="Alex Kamau" />
+            </div>
+            <div class="fg">
+              <label for="fEst">Estimated Completion</label>
+              <input id="fEst" type="datetime-local" />
+            </div>
+            <div class="fg full">
+              <label for="fIssue">Reported Issue *</label>
+              <textarea id="fIssue" required rows="2" maxlength="4000" placeholder="Describe the fault reported at drop-off..."></textarea>
+            </div>
+          </div>
+
+          <div class="form-sec-lbl"><i class="bi bi-cash-stack" aria-hidden="true"></i> Costs &amp; Notes</div>
+          <div class="fgrid">
+            <div class="fg">
+              <label for="fLabor">Labor Cost (<span class="curCode">KES</span>)</label>
+              <input id="fLabor" type="number" min="0" step="0.01" value="0" />
+            </div>
+            <div class="fg">
+              <label for="fParts">Parts Cost (<span class="curCode">KES</span>)</label>
+              <input id="fParts" type="number" min="0" step="0.01" value="0" />
+              <span class="fhint" id="partsHint">Synced automatically once itemized parts are added.</span>
+            </div>
+            <div class="fg full">
+              <label for="fDiag">Diagnosis Notes (Staff Only)</label>
+              <textarea id="fDiag" rows="2" maxlength="4000"></textarea>
+            </div>
+            <div class="fg full">
+              <label for="fPubNote">Public Customer Note</label>
+              <textarea id="fPubNote" rows="2" maxlength="4000" placeholder="Shown on the public ticket tracking page..."></textarea>
+            </div>
+            <div class="fg full">
+              <label for="fIntNote">Internal Shop Note (Private)</label>
+              <textarea id="fIntNote" rows="2" maxlength="4000" placeholder="Never exposed to customers..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="m-foot">
+          <button type="button" class="btn" data-close-modal="jobModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="jobSaveBtn">
+            <i class="bi bi-check-lg" aria-hidden="true"></i>
+            <span id="jobSaveLabel">Create Job Card</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STAGES = ['received', 'diagnosing', 'repairing', 'ready'];
+      const ALL_STAGES = ['received', 'diagnosing', 'repairing', 'ready', 'collected'];
+
+      const LABELS = {
+        received: 'Received',
+        diagnosing: 'Diagnosing',
+        repairing: 'Repairing',
+        ready: 'Ready for Pickup',
+        collected: 'Collected',
+      };
+
+      const SHORT_LABELS = {
+        received: 'Received',
+        diagnosing: 'Diagnosing',
+        repairing: 'Repairing',
+        ready: 'Ready',
+        collected: 'Collected',
+      };
+
+      const STAGE_COLORS = {
+        received: 'var(--s-received)',
+        diagnosing: 'var(--s-diagnosing)',
+        repairing: 'var(--s-repairing)',
+        ready: 'var(--s-ready)',
+        collected: 'var(--s-collected)',
+      };
+
+      const STAGE_ICONS = {
+        received: 'bi-inbox',
+        diagnosing: 'bi-cpu',
+        repairing: 'bi-tools',
+        ready: 'bi-check-circle-fill',
+        collected: 'bi-archive',
+      };
+
+      const DEV_ICON = {
+        phone: 'bi-phone',
+        laptop: 'bi-laptop',
+        tablet: 'bi-tablet',
+        vehicle: 'bi-car-front',
+        console: 'bi-controller',
+        appliance: 'bi-plug',
+        other: 'bi-wrench-adjustable',
+      };
+
+      const PRIO_ICON = {
+        urgent: 'bi-lightning-charge-fill',
+        high: 'bi-flag-fill',
+        normal: 'bi-circle-fill',
+        low: 'bi-dash-lg',
+      };
+
+      const IS_DEV = ['5500', '5501', '5173'].includes(window.location.port);
+      const API_BASE = (() => {
+        if (window.FIXDESK_API_URL) return String(window.FIXDESK_API_URL).replace(/\/+$/, '');
+        const meta = document.querySelector('meta[name="api-base"]')?.content?.trim();
+        if (meta) return meta.replace(/\/+$/, '');
+        return window.location.protocol.startsWith('http') && !IS_DEV
+          ? `${window.location.origin}/api`
+          : 'http://localhost:5000/api';
+      })();
+
+      const state = {
+        view: 'board',
+        statusFilter: 'active',
+        device: 'all',
+        priority: 'all',
+        tech: 'all',
+        sort: 'board',
+        q: '',
+        pastEst: false,
+        pastEstCount: 0,
+        currency: 'KES',
+        jobs: [],
+        activeDetail: null,
+        drawerTab: 'timeline',
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function devIconHtml(type) {
+        const cls = DEV_ICON[type] || 'bi-wrench-adjustable';
+        return `<i class="bi ${cls}" aria-hidden="true"></i>`;
+      }
+
+      function prioBadgeHtml(prio) {
+        const p = prio || 'normal';
+        const icon = p === 'urgent' || p === 'high'
+          ? `<i class="bi ${PRIO_ICON[p]}" aria-hidden="true"></i> `
+          : '';
+        return `<span class="badge p-${esc(p)}">${icon}${esc(p)}</span>`;
+      }
+
+      function getActor() {
+        return ($('actorInput').value || localStorage.getItem('fixdesk_actor') || 'front.desk').trim();
+      }
+
+      function trackHref(code) {
+        return new URL(`track.html?code=${encodeURIComponent(code)}`, window.location.href).href;
+      }
+
+      function fmtMoney(val, cur = state.currency) {
+        const n = Number(val || 0);
+        try {
+          return new Intl.NumberFormat(undefined, {
+            style: 'currency',
+            currency: cur,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(n);
+        } catch (_err) {
+          return `${cur} ${n.toFixed(2)}`;
+        }
+      }
+
+      function fmtDate(val, withTime = false) {
+        if (!val) return '—';
+        const d = new Date(val);
+        if (Number.isNaN(d.getTime())) return '—';
+        return d.toLocaleString(
+          undefined,
+          withTime
+            ? { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }
+            : { month: 'short', day: 'numeric', year: 'numeric' }
+        );
+      }
+
+      function fmtShopAge(hours) {
+        const h = Number(hours || 0);
+        if (h < 48) return `${h}h`;
+        const days = Math.floor(h / 24);
+        const rem = h % 24;
+        return rem > 0 ? `${days}d ${rem}h` : `${days}d`;
+      }
+
+      function toLocalDtInput(val) {
+        if (!val) return '';
+        const d = new Date(val);
+        if (Number.isNaN(d.getTime())) return '';
+        const p = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_err) {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_err) { ok = false; }
+        ta.remove();
+        return ok;
+      }
+
+      function toast(msg, type = 'info') {
+        const iconMap = {
+          ok: 'bi-check-circle-fill',
+          err: 'bi-exclamation-triangle-fill',
+          info: 'bi-info-circle-fill',
+        };
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.innerHTML = `<i class="bi ${iconMap[type] || iconMap.info}" aria-hidden="true"></i><span>${esc(msg)}</span>`;
+        $('toasts').appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+      }
+
+      function openDrawer() {
+        $('drawerBackdrop').classList.add('open');
+        $('detailDrawer').classList.add('open');
+        $('detailDrawer').setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        $('drawerBackdrop').classList.remove('open');
+        $('detailDrawer').classList.remove('open');
+        $('detailDrawer').setAttribute('aria-hidden', 'true');
+      }
+
+      function openModal(id) {
+        const el = $(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeModal(id) {
+        const el = $(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function openSidebarMobile() {
+        $('sidebar').classList.add('open');
+        $('railOverlay').classList.add('open');
+      }
+
+      function closeSidebarMobile() {
+        $('sidebar').classList.remove('open');
+        $('railOverlay').classList.remove('open');
+      }
+
+      async function api(endpoint, opts = {}) {
+        const headers = { ...(opts.headers || {}) };
+        if (opts.body && typeof opts.body === 'object') {
+          headers['Content-Type'] = 'application/json';
+        }
+        if (opts.method && opts.method !== 'GET') {
+          headers['X-Actor'] = getActor();
+        }
+
+        let res;
+        try {
+          res = await fetch(`${API_BASE}${endpoint}`, {
+            ...opts,
+            headers,
+            body: opts.body && typeof opts.body === 'object' ? JSON.stringify(opts.body) : opts.body,
+          });
+        } catch (_err) {
+          throw new Error(`Cannot reach FixDesk API at ${API_BASE}. Make sure server.js is running.`);
+        }
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `Request failed (${res.status}).`);
+        }
+        return data;
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('fixdesk_theme', theme);
+        $('themeIcon').className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+      }
+
+      applyTheme(localStorage.getItem('fixdesk_theme') || 'light');
+      $('actorInput').value = localStorage.getItem('fixdesk_actor') || 'front.desk';
+
+      $('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      $('actorInput').addEventListener('change', (e) => {
+        localStorage.setItem('fixdesk_actor', e.target.value.trim() || 'front.desk');
+      });
+
+      function buildParams(forExport = false) {
+        const p = new URLSearchParams();
+        if (state.view === 'collected') {
+          p.set('status', 'collected');
+        } else if (state.statusFilter && state.statusFilter !== 'all') {
+          p.set('status', state.statusFilter);
+        }
+        if (state.device !== 'all') p.set('device_type', state.device);
+        if (state.priority !== 'all') p.set('priority', state.priority);
+        if (state.tech !== 'all') p.set('technician', state.tech);
+        if (state.pastEst) p.set('past_estimate', '1');
+        if (state.q.trim()) p.set('q', state.q.trim());
+        p.set('sort', state.sort);
+        if (!forExport) p.set('limit', '200');
+        return p;
+      }
+
+      function syncNavigationUi() {
+        document.querySelectorAll('[data-nav-view]').forEach((b) => {
+          const isMatch =
+            !state.pastEst &&
+            b.dataset.navView === state.view &&
+            (b.dataset.navView !== 'table' || state.statusFilter === 'active');
+          b.classList.toggle('active', isMatch);
+        });
+
+        document.querySelectorAll('[data-nav-stage]').forEach((b) => {
+          const isMatch = !state.pastEst && state.view !== 'collected' && state.statusFilter === b.dataset.navStage;
+          b.classList.toggle('active', isMatch);
+        });
+
+        $('navSlaBtn').classList.toggle('active', state.pastEst);
+
+        document.querySelectorAll('[data-metric]').forEach((m) => {
+          const target = m.dataset.metric;
+          const active =
+            (target === 'sla' && state.pastEst) ||
+            (target === 'active' && !state.pastEst && state.statusFilter === 'active' && state.view === 'board') ||
+            (target === 'ready' && !state.pastEst && state.statusFilter === 'ready') ||
+            (target === 'collected' && state.view === 'collected');
+          m.classList.toggle('active', active);
+        });
+
+        let title = 'Service Board';
+        let sub = `${state.jobs.length} ticket${state.jobs.length === 1 ? '' : 's'} displayed`;
+        if (state.pastEst) {
+          title = 'Past Estimated Completion';
+          sub = `${state.jobs.length} overdue SLA ticket${state.jobs.length === 1 ? '' : 's'}`;
+        } else if (state.view === 'collected') {
+          title = 'Collected Archive';
+          sub = `${state.jobs.length} completed job card${state.jobs.length === 1 ? '' : 's'}`;
+        } else if (state.view === 'table' && STAGES.includes(state.statusFilter)) {
+          title = `${LABELS[state.statusFilter]} Queue`;
+          sub = `${state.jobs.length} ticket${state.jobs.length === 1 ? '' : 's'} in stage`;
+        } else if (state.view === 'table') {
+          title = 'All Active Jobs';
+        }
+
+        $('pageTitle').textContent = title;
+        $('pageSubtitle').textContent = sub;
+      }
+
+      function updateSlaBanner() {
+        const show = state.pastEstCount > 0 || state.pastEst;
+        $('slaBanner').classList.toggle('show', show);
+        if (state.pastEst) {
+          $('slaText').textContent = `Filtered to overdue job cards past estimated completion (${state.jobs.length} shown).`;
+          $('slaFilterBtn').textContent = 'Clear SLA Filter';
+        } else {
+          $('slaText').textContent = `${state.pastEstCount} active job card${state.pastEstCount === 1 ? ' is' : 's are'} past estimated completion.`;
+          $('slaFilterBtn').textContent = 'Review Overdue';
+        }
+      }
+
+      async function loadStats() {
+        const data = await api('/jobs/stats');
+        state.currency = data.currency || 'KES';
+        document.querySelectorAll('.curCode').forEach((el) => {
+          el.textContent = state.currency;
+        });
+
+        const s = data.stats;
+        state.pastEstCount = s.past_estimate_count;
+
+        $('kActive').textContent = s.active_jobs;
+        $('kUrgent').textContent = `${s.urgent_open_count} urgent priority`;
+        $('kRdyVal').textContent = fmtMoney(s.ready_to_collect_value);
+        $('kRdy').textContent = `${s.ready_count} awaiting pickup`;
+        $('kRev').textContent = fmtMoney(s.total_revenue);
+        $('kTurn').textContent = s.avg_turnaround_hours !== null ? `${s.avg_turnaround_hours}h` : '—';
+        $('kSla').textContent = s.past_estimate_count;
+
+        $('pillActive').textContent = s.active_jobs;
+        $('pillAllActive').textContent = s.active_jobs;
+        $('pillRec').textContent = s.received_count;
+        $('pillDiag').textContent = s.diagnosing_count;
+        $('pillRep').textContent = s.repairing_count;
+        $('pillRdy').textContent = s.ready_count;
+        $('pillSla').textContent = s.past_estimate_count;
+        if (typeof s.collected_count === 'number') {
+          $('pillCollected').textContent = s.collected_count;
+        }
+
+        const currentTech = state.tech;
+        $('techSel').innerHTML =
+          '<option value="all">All Technicians</option>' +
+          '<option value="__unassigned__">Unassigned</option>' +
+          data.technicians.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join('');
+        $('techSel').value = [...$('techSel').options].some((o) => o.value === currentTech)
+          ? currentTech
+          : 'all';
+
+        updateSlaBanner();
+      }
+
+      async function loadJobs() {
+        const data = await api(`/jobs?${buildParams().toString()}`);
+        state.currency = data.currency || state.currency;
+        state.jobs = data.jobs;
+        updateSlaBanner();
+        render();
+      }
+
+      async function refreshAll() {
+        try {
+          $('apiBanner').classList.remove('show');
+          await Promise.all([loadStats(), loadJobs()]);
+        } catch (err) {
+          $('apiErrText').textContent = err.message;
+          $('apiBanner').classList.add('show');
+        }
+      }
+
+      function render() {
+        syncNavigationUi();
+
+        const boardCanvas = $('boardCanvas');
+        const board = $('boardView');
+        const tbl = $('tableView');
+        const empty = $('emptyState');
+
+        if (state.view === 'board') {
+          tbl.classList.add('hidden');
+          empty.classList.add('hidden');
+          boardCanvas.classList.remove('hidden');
+
+          board.innerHTML = STAGES.map((stage) => {
+            const list = state.jobs.filter((j) => j.status === stage);
+            const colTotal = list.reduce((sum, item) => sum + Number(item.total_cost || 0), 0);
+            const idx = STAGES.indexOf(stage);
+
+            const cardsHtml =
+              list.length === 0
+                ? `<div class="col-empty">
+                    <i class="bi bi-inbox" aria-hidden="true"></i>
+                    <span>Drop a job card here</span>
+                  </div>`
+                : list
+                    .map((j) => {
+                      const prevStage = idx > 0 ? STAGES[idx - 1] : null;
+                      const nextStage = idx < STAGES.length - 1 ? STAGES[idx + 1] : 'collected';
+                      const nextBtnContent =
+                        nextStage === 'collected'
+                          ? `<i class="bi bi-check-lg" aria-hidden="true"></i> Collect`
+                          : `${esc(SHORT_LABELS[nextStage])} <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
+
+                      return `
+                        <article class="jcard ${j.is_past_estimate ? 'past-sla' : ''}" draggable="true" data-job-id="${j.id}">
+                          <div class="jcard-head">
+                            <div class="jcard-code-wrap">
+                              <i class="bi bi-grip-vertical grip" aria-hidden="true"></i>
+                              <span class="code-tag">${esc(j.ticket_code)}</span>
+                            </div>
+                            <div class="jcard-badges">
+                              ${j.is_past_estimate ? '<span class="badge b-sla"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> SLA</span>' : ''}
+                              ${prioBadgeHtml(j.priority)}
+                            </div>
+                          </div>
+
+                          <div class="jcard-item" data-open="${j.id}" style="cursor: pointer;">
+                            <div class="dev-tile">${devIconHtml(j.device_type)}</div>
+                            <div style="min-width: 0; flex: 1;">
+                              <div class="jcard-model">${esc(j.item_model)}</div>
+                              ${j.serial_or_plate ? `<div class="jcard-serial">${esc(j.serial_or_plate)}</div>` : ''}
+                            </div>
+                          </div>
+
+                          <div class="jcard-issue" data-open="${j.id}" style="cursor: pointer;">${esc(j.reported_issue)}</div>
+
+                          <div class="jcard-meta">
+                            <span class="meta-chip" title="${esc(j.customer_name)}">
+                              <i class="bi bi-person" aria-hidden="true"></i> ${esc(j.customer_name)}
+                            </span>
+                            <span class="meta-chip" title="${esc(j.technician_name || 'Unassigned')}">
+                              <i class="bi bi-tools" aria-hidden="true"></i> ${esc(j.technician_name || 'Unassigned')}
+                            </span>
+                          </div>
+
+                          <div class="jcard-dock">
+                            <div>
+                              <div class="jcard-price">${fmtMoney(j.total_cost, j.currency)}</div>
+                              <div class="jcard-age"><i class="bi bi-clock" aria-hidden="true"></i> ${fmtShopAge(j.hours_in_shop)} in shop</div>
+                            </div>
+                            <div class="jcard-btns">
+                              ${prevStage ? `<button type="button" class="btn btn-icon-sm" title="Move back to ${esc(SHORT_LABELS[prevStage])}" aria-label="Move back" data-move="${j.id}" data-to="${prevStage}"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>` : ''}
+                              <button type="button" class="btn btn-sm ${stage === 'ready' ? 'btn-emerald' : ''}" data-move="${j.id}" data-to="${nextStage}">${nextBtnContent}</button>
+                              <button type="button" class="btn btn-icon-sm" title="Inspect job card" aria-label="Inspect job card" data-open="${j.id}"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+                            </div>
+                          </div>
+                        </article>
+                      `;
+                    })
+                    .join('');
+
+            return `
+              <section class="col" data-status="${stage}">
+                <div class="col-head">
+                  <div class="col-head-left">
+                    <span class="col-dot" style="background: ${STAGE_COLORS[stage]};"></span>
+                    <span class="col-name">${esc(LABELS[stage])}</span>
+                    <span class="col-count">${list.length}</span>
+                  </div>
+                  <span class="col-sum">${colTotal > 0 ? fmtMoney(colTotal) : ''}</span>
+                </div>
+                <div class="col-body">${cardsHtml}</div>
+              </section>
+            `;
+          }).join('');
+
+          wireDragDrop();
+        } else {
+          boardCanvas.classList.add('hidden');
+          if (state.jobs.length === 0) {
+            tbl.classList.add('hidden');
+            empty.classList.remove('hidden');
+            return;
+          }
+          empty.classList.add('hidden');
+          tbl.classList.remove('hidden');
+
+          $('tableBody').innerHTML = state.jobs
+            .map(
+              (j) => `
+              <tr class="${j.is_past_estimate ? 'row-sla' : ''}">
+                <td><span class="code-tag">${esc(j.ticket_code)}</span></td>
+                <td>
+                  <div class="tbl-item-cell">
+                    <div class="dev-tile" style="width: 32px; height: 32px; font-size: 14px;">${devIconHtml(j.device_type)}</div>
+                    <div>
+                      <strong style="color: var(--ink);">${esc(j.item_model)}</strong>
+                      ${j.serial_or_plate ? `<div class="fhint mono">${esc(j.serial_or_plate)}</div>` : ''}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <span class="badge b-${esc(j.status)}">
+                    <i class="bi ${STAGE_ICONS[j.status] || 'bi-tools'}" aria-hidden="true"></i>
+                    ${esc(j.status_label)}
+                  </span>
+                  ${j.is_past_estimate ? ' <span class="badge b-sla">SLA</span>' : ''}
+                </td>
+                <td>${prioBadgeHtml(j.priority)}</td>
+                <td>
+                  <div style="font-weight: 600;">${esc(j.customer_name)}</div>
+                  ${j.customer_phone ? `<div class="fhint">${esc(j.customer_phone)}</div>` : ''}
+                </td>
+                <td>
+                  <span style="display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2);">
+                    <i class="bi bi-tools" style="font-size: 12px; color: var(--ink-3);" aria-hidden="true"></i>
+                    ${esc(j.technician_name || 'Unassigned')}
+                  </span>
+                </td>
+                <td class="num">${fmtDate(j.estimated_completion, true)}</td>
+                <td class="num" style="text-align: right; font-weight: 700;">${fmtMoney(j.total_cost, j.currency)}</td>
+                <td style="text-align: right; white-space: nowrap;">
+                  <div style="display: inline-flex; gap: 6px;">
+                    <button type="button" class="btn btn-sm" data-open="${j.id}">
+                      <i class="bi bi-pencil-square" aria-hidden="true"></i> Manage
+                    </button>
+                    <a class="btn btn-icon-sm" href="${esc(trackHref(j.ticket_code))}" target="_blank" rel="noopener" title="Public tracker" aria-label="Public tracker">
+                      <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </td>
+              </tr>
+            `
+            )
+            .join('');
+        }
+      }
+
+      function wireDragDrop() {
+        let draggedId = null;
+
+        document.querySelectorAll('.jcard[draggable="true"]').forEach((card) => {
+          card.addEventListener('dragstart', (e) => {
+            draggedId = card.dataset.jobId;
+            card.classList.add('dragging');
+            e.dataTransfer.setData('text/plain', draggedId);
+            e.dataTransfer.effectAllowed = 'move';
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('dragging');
+            document.querySelectorAll('.col').forEach((c) => c.classList.remove('drag-over'));
+          });
+        });
+
+        document.querySelectorAll('.col').forEach((col) => {
+          col.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            col.classList.add('drag-over');
+          });
+          col.addEventListener('dragleave', (e) => {
+            if (!col.contains(e.relatedTarget)) {
+              col.classList.remove('drag-over');
+            }
+          });
+          col.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            col.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text/plain') || draggedId;
+            if (!id) return;
+            const currentCard = state.jobs.find((j) => String(j.id) === String(id));
+            if (currentCard && currentCard.status === col.dataset.status) return;
+            await moveStatus(id, col.dataset.status);
+          });
+        });
+      }
+
+      async function moveStatus(id, nextStatus, note = null, isPublic = true) {
+        try {
+          await api(`/jobs/${id}/status`, {
+            method: 'PATCH',
+            body: {
+              status: nextStatus,
+              ...(note ? { note } : {}),
+              is_public: isPublic,
+            },
+          });
+          toast(`Moved ticket to ${LABELS[nextStatus]}.`, 'ok');
+          await refreshAll();
+          if (state.activeDetail && String(state.activeDetail.job.id) === String(id) && $('detailDrawer').classList.contains('open')) {
+            await openDetail(id, true);
+          }
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      function renderDrawerContent() {
+        if (!state.activeDetail) return;
+        const { job: j, parts, history } = state.activeDetail;
+
+        $('drawerEyebrow').innerHTML = `
+          <span class="code-tag">${esc(j.ticket_code)}</span>
+          <span class="badge b-${esc(j.status)}">
+            <i class="bi ${STAGE_ICONS[j.status] || 'bi-tools'}" aria-hidden="true"></i>
+            ${esc(j.status_label)}
+          </span>
+          ${prioBadgeHtml(j.priority)}
+          ${j.is_past_estimate ? '<span class="badge b-sla"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i> Past Est</span>' : ''}
+        `;
+        $('drawerTitle').innerHTML = `${devIconHtml(j.device_type)} ${esc(j.item_model)}`;
+        $('drawerSub').textContent = `Checked in ${fmtDate(j.received_at, true)} • ${fmtShopAge(j.hours_in_shop)} in shop`;
+        $('openTrackLink').href = trackHref(j.ticket_code);
+
+        const currIdx = ALL_STAGES.indexOf(j.status);
+        const stageStepsHtml = ALL_STAGES.map((s, idx) => {
+          const isCurr = s === j.status;
+          const isPassed = idx < currIdx;
+          return `
+            <button type="button" class="stage-step ${isCurr ? 'current' : isPassed ? 'passed' : ''}" data-dstage="${s}">
+              <i class="bi ${isPassed ? 'bi-check-circle-fill' : STAGE_ICONS[s]}" style="font-size: 15px;" aria-hidden="true"></i>
+              <span>${esc(SHORT_LABELS[s])}</span>
+            </button>
+          `;
+        }).join('');
+
+        const tabTimeline = `
+          <form id="noteForm" class="note-composer">
+            <textarea id="nText" class="inp" rows="2" style="width: 100%; resize: vertical;" maxlength="500" placeholder="Post a progress update or internal workshop note..." required></textarea>
+            <div class="note-composer-row">
+              <label class="vis-toggle">
+                <input id="nPub" type="checkbox" checked />
+                <i class="bi bi-eye" id="nPubIcon" aria-hidden="true"></i>
+                <span id="nPubText">Visible on customer portal</span>
+              </label>
+              <button type="submit" class="btn btn-sm btn-primary">
+                <i class="bi bi-send" aria-hidden="true"></i> Post Update
+              </button>
+            </div>
+          </form>
+          ${
+            history.length === 0
+              ? '<div class="fhint" style="padding: 12px 0;">No activity recorded yet.</div>'
+              : `<div class="tl">${history
+                  .map(
+                    (h) => `
+                    <div class="tl-node ${h.is_public ? '' : 'priv'}">
+                      <div class="tl-head">
+                        <span style="display: inline-flex; align-items: center; gap: 7px; font-weight: 600; font-size: 12.5px;">
+                          ${esc(LABELS[h.to_status] || h.to_status)}
+                          ${
+                            h.is_public
+                              ? '<span class="badge b-ready"><i class="bi bi-eye" aria-hidden="true"></i> Public</span>'
+                              : '<span class="badge b-repairing"><i class="bi bi-eye-slash" aria-hidden="true"></i> Internal</span>'
+                          }
+                        </span>
+                        <span class="fhint num">${fmtDate(h.created_at, true)}</span>
+                      </div>
+                      <div class="tl-msg">${esc(h.note || '')}</div>
+                      <div class="tl-foot">
+                        <span><i class="bi bi-person" aria-hidden="true"></i> ${esc(h.changed_by)}</span>
+                      </div>
+                    </div>
+                  `
+                  )
+                  .join('')}</div>`
+          }
+        `;
+
+        const partRows =
+          parts.length === 0
+            ? '<tr><td colspan="5" style="text-align: center; color: var(--ink-3); padding: 24px;">No itemized parts billed yet.</td></tr>'
+            : parts
+                .map(
+                  (p) => `
+                  <tr>
+                    <td style="font-weight: 600;">${esc(p.part_name)}</td>
+                    <td class="mono fhint">${esc(p.part_sku || '—')}</td>
+                    <td class="num">${p.quantity}</td>
+                    <td class="num">${fmtMoney(p.unit_cost, j.currency)}</td>
+                    <td class="num" style="font-weight: 700; white-space: nowrap; text-align: right;">
+                      ${fmtMoney(p.line_total, j.currency)}
+                      <button type="button" class="btn btn-icon-sm btn-danger" data-del-part="${p.id}" style="margin-left: 7px;" title="Remove part" aria-label="Remove part">
+                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                      </button>
+                    </td>
+                  </tr>
+                `
+                )
+                .join('');
+
+        const tabParts = `
+          <div class="table-card" style="box-shadow: none; margin-bottom: 14px;">
+            <table style="min-width: 500px;">
+              <thead>
+                <tr>
+                  <th>Part</th>
+                  <th>SKU</th>
+                  <th>Qty</th>
+                  <th>Unit</th>
+                  <th style="text-align: right;">Line Total</th>
+                </tr>
+              </thead>
+              <tbody>${partRows}</tbody>
+            </table>
+          </div>
+          <form id="partForm" class="part-form">
+            <input id="pName" class="inp" required maxlength="140" placeholder="Part name" />
+            <input id="pSku" class="inp mono" maxlength="60" placeholder="SKU (opt)" />
+            <input id="pQty" class="inp num" type="number" min="1" value="1" required />
+            <input id="pCost" class="inp num" type="number" min="0" step="0.01" required placeholder="Unit cost" />
+            <button type="submit" class="btn btn-primary btn-sm">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i> Add
+            </button>
+          </form>
+        `;
+
+        const tabBrief = `
+          <div class="brief-block">
+            <div class="brief-lbl"><i class="bi bi-chat-left-text" aria-hidden="true"></i> Reported Issue</div>
+            <p class="brief-text">${esc(j.reported_issue)}</p>
+          </div>
+          <div class="brief-block">
+            <div class="brief-lbl"><i class="bi bi-cpu" aria-hidden="true"></i> Diagnosis Notes (Staff)</div>
+            <p class="brief-text">${esc(j.diagnosis_notes || 'No diagnosis notes added yet.')}</p>
+          </div>
+          <div class="brief-block">
+            <div class="brief-lbl"><i class="bi bi-eye" aria-hidden="true"></i> Public Customer Note</div>
+            <p class="brief-text">${esc(j.public_notes || 'No public note set.')}</p>
+          </div>
+          ${
+            j.internal_notes
+              ? `<div class="brief-block warn">
+                  <div class="brief-lbl" style="color: var(--s-repairing);"><i class="bi bi-eye-slash" aria-hidden="true"></i> Internal Shop Note (Private)</div>
+                  <p class="brief-text">${esc(j.internal_notes)}</p>
+                </div>`
+              : ''
+          }
+        `;
+
+        $('drawerBody').innerHTML = `
+          <div class="stage-track" aria-label="Change job stage">${stageStepsHtml}</div>
+
+          <div class="cost-grid">
+            <div class="cost-tile">
+              <div class="cost-lbl">Parts Subtotal</div>
+              <div class="cost-num">${fmtMoney(j.parts_cost, j.currency)}</div>
+            </div>
+            <div class="cost-tile">
+              <div class="cost-lbl">Labor</div>
+              <div class="cost-num">${fmtMoney(j.labor_cost, j.currency)}</div>
+            </div>
+            <div class="cost-tile total">
+              <div class="cost-lbl">Total</div>
+              <div class="cost-num">${fmtMoney(j.total_cost, j.currency)}</div>
+            </div>
+          </div>
+
+          <div class="d-tabs" role="tablist">
+            <button type="button" class="d-tab ${state.drawerTab === 'timeline' ? 'active' : ''}" data-dtab="timeline" role="tab">
+              <i class="bi bi-clock-history" aria-hidden="true"></i> Timeline
+              <span class="d-tab-count">${history.length}</span>
+            </button>
+            <button type="button" class="d-tab ${state.drawerTab === 'parts' ? 'active' : ''}" data-dtab="parts" role="tab">
+              <i class="bi bi-gear" aria-hidden="true"></i> Parts
+              <span class="d-tab-count">${parts.length}</span>
+            </button>
+            <button type="button" class="d-tab ${state.drawerTab === 'brief' ? 'active' : ''}" data-dtab="brief" role="tab">
+              <i class="bi bi-file-text" aria-hidden="true"></i> Brief
+            </button>
+          </div>
+
+          <div id="dTabPanel">
+            ${state.drawerTab === 'timeline' ? tabTimeline : state.drawerTab === 'parts' ? tabParts : tabBrief}
+          </div>
+        `;
+
+        document.querySelectorAll('[data-dtab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.drawerTab = btn.dataset.dtab;
+            renderDrawerContent();
+          });
+        });
+
+        document.querySelectorAll('[data-dstage]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const next = btn.dataset.dstage;
+            if (next === j.status) return;
+            await moveStatus(j.id, next);
+          });
+        });
+
+        const noteForm = $('noteForm');
+        if (noteForm) {
+          noteForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = $('nText').value.trim();
+            if (!text) return;
+            const isPub = $('nPub').checked;
+            try {
+              await api(`/jobs/${j.id}/notes`, {
+                method: 'POST',
+                body: { note: text, is_public: isPub },
+              });
+              toast('Note posted.', 'ok');
+              await openDetail(j.id, true);
+            } catch (err) {
+              toast(err.message, 'err');
+            }
+          });
+        }
+
+        const partForm = $('partForm');
+        if (partForm) {
+          partForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+              part_name: $('pName').value.trim(),
+              part_sku: $('pSku').value.trim(),
+              quantity: Number($('pQty').value || 1),
+              unit_cost: Number($('pCost').value || 0),
+            };
+            try {
+              await api(`/jobs/${j.id}/parts`, { method: 'POST', body: payload });
+              toast('Part added.', 'ok');
+              await openDetail(j.id, true);
+            } catch (err) {
+              toast(err.message, 'err');
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-del-part]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const pid = btn.dataset.delPart;
+            try {
+              await api(`/jobs/${j.id}/parts/${pid}`, { method: 'DELETE' });
+              toast('Part removed.', 'ok');
+              await openDetail(j.id, true);
+            } catch (err) {
+              toast(err.message, 'err');
+            }
+          });
+        });
+      }
+
+      // ===== EVENT WIRING =====
+      document.querySelectorAll('[data-nav-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const v = btn.dataset.navView;
+          state.view = v;
+          state.pastEst = false;
+          if (v === 'board') state.statusFilter = 'active';
+          else if (v === 'table') state.statusFilter = 'active';
+          else if (v === 'collected') state.statusFilter = 'collected';
+          closeSidebarMobile();
+          refreshAll();
+        });
+      });
+
+      document.querySelectorAll('[data-nav-stage]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.view = 'table';
+          state.statusFilter = btn.dataset.navStage;
+          state.pastEst = false;
+          closeSidebarMobile();
+          refreshAll();
+        });
+      });
+
+      $('navSlaBtn').addEventListener('click', () => {
+        state.pastEst = !state.pastEst;
+        state.view = state.pastEst ? 'table' : 'board';
+        closeSidebarMobile();
+        refreshAll();
+      });
+
+      document.querySelectorAll('[data-metric]').forEach((m) => {
+        m.addEventListener('click', () => {
+          const target = m.dataset.metric;
+          if (target === 'sla') {
+            state.pastEst = true;
+            state.view = 'table';
+          } else if (target === 'active') {
+            state.pastEst = false;
+            state.view = 'board';
+            state.statusFilter = 'active';
+          } else if (target === 'ready') {
+            state.pastEst = false;
+            state.view = 'board';
+            state.statusFilter = 'ready';
+          } else if (target === 'collected') {
+            state.pastEst = false;
+            state.view = 'collected';
+            state.statusFilter = 'collected';
+          } else {
+            state.pastEst = false;
+            state.view = 'table';
+            state.statusFilter = 'active';
+          }
+          refreshAll();
+        });
+      });
+
+      $('deviceSel').addEventListener('change', (e) => {
+        state.device = e.target.value;
+        refreshAll();
+      });
+      $('prioSel').addEventListener('change', (e) => {
+        state.priority = e.target.value;
+        refreshAll();
+      });
+      $('techSel').addEventListener('change', (e) => {
+        state.tech = e.target.value;
+        refreshAll();
+      });
+      $('sortSel').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        refreshAll();
+      });
+      $('resetBtn').addEventListener('click', () => {
+        state.device = 'all';
+        state.priority = 'all';
+        state.tech = 'all';
+        state.sort = 'board';
+        state.q = '';
+        state.pastEst = false;
+        state.view = 'board';
+        state.statusFilter = 'active';
+        $('deviceSel').value = 'all';
+        $('prioSel').value = 'all';
+        $('techSel').value = 'all';
+        $('sortSel').value = 'board';
+        $('searchInp').value = '';
+        refreshAll();
+      });
+
+      let searchTimer;
+      $('searchInp').addEventListener('input', (e) => {
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(() => {
+          state.q = e.target.value;
+          refreshAll();
+        }, 280);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+          e.preventDefault();
+          $('searchInp').focus();
+        }
+      });
+
+      $('refreshBtn').addEventListener('click', refreshAll);
+      $('exportBtn').addEventListener('click', () => {
+        const params = buildParams(true);
+        window.open(`${API_BASE}/jobs/export?${params.toString()}`, '_blank');
+      });
+
+      $('retryBtn').addEventListener('click', refreshAll);
+      $('slaFilterBtn').addEventListener('click', () => {
+        state.pastEst = !state.pastEst;
+        if (state.pastEst) state.view = 'table';
+        refreshAll();
+      });
+
+      $('menuToggleBtn').addEventListener('click', openSidebarMobile);
+      $('railOverlay').addEventListener('click', closeSidebarMobile);
+      $('railCloseBtn').addEventListener('click', closeSidebarMobile);
+
+$('newJobBtn').addEventListener('click', () => {
+        $('jobFormErr').classList.remove('show');
+        $('jobModalTitle').querySelector('span').textContent = 'New Job Card';
+        $('editJobId').value = '';
+        $('jobForm').reset();
+        $('fLabor').value = 0;
+        $('fParts').value = 0;
+        $('fParts').disabled = false;
+        $('partsHint').textContent = 'Synced automatically once itemized parts are added.';
+        $('jobSaveLabel').textContent = 'Create Job Card';
+        openModal('jobModal');
+        closeSidebarMobile();
+      });
+      $('emptyNewBtn').addEventListener('click', () => $('newJobBtn').click());
+
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+
+      document.querySelectorAll('[data-close-drawer]').forEach((btn) => {
+        btn.addEventListener('click', closeDrawer);
+      });
+      $('drawerBackdrop').addEventListener('click', closeDrawer);
+
+      $('copyTrackBtn').addEventListener('click', async () => {
+        if (!state.activeDetail) return;
+        const url = trackHref(state.activeDetail.job.ticket_code);
+        const ok = await copyText(url);
+        toast(ok ? 'Tracking link copied.' : 'Could not copy link.', ok ? 'ok' : 'err');
+      });
+
+      $('delJobBtn').addEventListener('click', async () => {
+        if (!state.activeDetail) return;
+        if (!confirm('Delete this job card permanently?')) return;
+        try {
+          await api(`/jobs/${state.activeDetail.job.id}`, { method: 'DELETE' });
+          toast('Ticket deleted.', 'ok');
+          closeDrawer();
+          await refreshAll();
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      });
+
+      $('editFromDetailBtn').addEventListener('click', () => {
+        if (!state.activeDetail) return;
+        const j = state.activeDetail.job;
+        $('jobFormErr').classList.remove('show');
+        $('jobModalTitle').querySelector('span').textContent = 'Edit Job Card';
+        $('editJobId').value = j.id;
+        $('fCust').value = j.customer_name || '';
+        $('fPhone').value = j.customer_phone || '';
+        $('fEmail').value = j.customer_email || '';
+        $('fDevice').value = j.device_type || 'phone';
+        $('fModel').value = j.item_model || '';
+        $('fSerial').value = j.serial_or_plate || '';
+        $('fPrio').value = j.priority || 'normal';
+        $('fTech').value = j.technician_name || '';
+        $('fEst').value = toLocalDtInput(j.estimated_completion);
+        $('fIssue').value = j.reported_issue || '';
+        $('fLabor').value = j.labor_cost || 0;
+        $('fParts').value = j.parts_cost || 0;
+        $('fParts').disabled = j.part_count > 0;
+        $('partsHint').textContent =
+          j.part_count > 0
+            ? 'Managed automatically via itemized parts inside the drawer.'
+            : 'Editable until itemized parts are added.';
+        $('fDiag').value = j.diagnosis_notes || '';
+        $('fPubNote').value = j.public_notes || '';
+        $('fIntNote').value = j.internal_notes || '';
+        $('jobSaveLabel').textContent = 'Save Changes';
+        openModal('jobModal');
+      });
+
+     $('jobForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('jobFormErr').classList.remove('show');
+        const id = $('editJobId').value;
+        const payload = {
+          customer_name: $('fCust').value.trim(),
+          customer_phone: $('fPhone').value.trim() || null,
+          customer_email: $('fEmail').value.trim() || null,
+          device_type: $('fDevice').value,
+          item_model: $('fModel').value.trim(),
+          serial_or_plate: $('fSerial').value.trim() || null,
+          priority: $('fPrio').value,
+          technician_name: $('fTech').value.trim() || null,
+          estimated_completion: $('fEst').value || null,
+          reported_issue: $('fIssue').value.trim(),
+          labor_cost: Number($('fLabor').value || 0),
+          diagnosis_notes: $('fDiag').value.trim() || null,
+          public_notes: $('fPubNote').value.trim() || null,
+          internal_notes: $('fIntNote').value.trim() || null,
+        };
+        if (!$('fParts').disabled) {
+          payload.parts_cost = Number($('fParts').value || 0);
+        }
+
+        try {
+          $('jobSaveBtn').disabled = true;
+          if (id) {
+            await api(`/jobs/${id}`, { method: 'PATCH', body: payload });
+            toast('Ticket updated.', 'ok');
+          } else {
+            await api('/jobs', { method: 'POST', body: payload });
+            toast('Job card created.', 'ok');
+          }
+          closeModal('jobModal');
+          await refreshAll();
+          if (id && state.activeDetail && String(state.activeDetail.job.id) === String(id)) {
+            await openDetail(id, true);
+          }
+        } catch (err) {
+          $('jobFormErrText').textContent = err.message;
+          $('jobFormErr').classList.add('show');
+        } finally {
+          $('jobSaveBtn').disabled = false;
+        }
+      });
+
+      document.addEventListener('click', async (e) => {
+        const openEl = e.target.closest('[data-open]');
+        if (openEl) {
+          const id = openEl.dataset.open;
+          if (id) {
+            await openDetail(id);
+            return;
+          }
+        }
+        const moveBtn = e.target.closest('[data-move]');
+        if (moveBtn) {
+          const id = moveBtn.dataset.move;
+          const to = moveBtn.dataset.to;
+          if (id && to) {
+            await moveStatus(id, to);
+          }
+        }
+      });
+
+      async function openDetail(id, preserveTab = false) {
+        try {
+          const data = await api(`/jobs/${id}`);
+          state.activeDetail = data;
+          if (!preserveTab) state.drawerTab = 'timeline';
+          renderDrawerContent();
+          openDrawer();
+        } catch (err) {
+          toast(err.message, 'err');
+        }
+      }
+
+      // ===== INIT =====
+      refreshAll();
+    })();
+  </script>
+</body>
+</html>

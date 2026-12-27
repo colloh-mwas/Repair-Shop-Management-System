@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="api-base" content="" />
+  <title>Track Your Repair</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-h: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-b: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-b: #fde68a;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --purple-b: #ddd6fe;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-b: #99f6e4;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --red-b: #fecaca;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --r: 16px;
+      --r-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: #243044;
+      --border-strong: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-h: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --green-b: rgba(52, 211, 153, 0.35);
+      --amber: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-b: rgba(251, 191, 36, 0.35);
+      --purple: #a78bfa;
+      --purple-soft: rgba(139, 92, 246, 0.15);
+      --purple-b: rgba(167, 139, 250, 0.35);
+      --teal: #2dd4bf;
+      --teal-soft: rgba(20, 184, 166, 0.15);
+      --teal-b: rgba(45, 212, 191, 0.35);
+      --red: #f87171;
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --red-b: rgba(248, 113, 113, 0.4);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .mono {
+      font-family: var(--mono);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-in {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-h);
+    }
+
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 18px 48px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .lookup {
+      display: flex;
+      gap: 8px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .lookup input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: var(--r-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .lookup input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+    }
+
+    .samples {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Alerts */
+    .alert {
+      border-radius: var(--r);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .alert-err {
+      background: var(--red-soft);
+      border-color: var(--red-b);
+      color: var(--red);
+    }
+
+    .alert-ready {
+      background: var(--green-soft);
+      border-color: var(--green-b);
+      border-left: 5px solid var(--green);
+      color: var(--green);
+      font-size: 15px;
+    }
+
+    .alert-collected {
+      background: var(--teal-soft);
+      border-color: var(--teal-b);
+      border-left: 5px solid var(--teal);
+      color: var(--teal);
+    }
+
+    .alert-progress {
+      background: var(--primary-soft);
+      border-color: var(--border);
+      border-left: 5px solid var(--primary);
+      color: var(--primary);
+    }
+
+    /* Cards & Details */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .code {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      margin: 8px 0 2px;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Progress Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 20px 0 8px;
+    }
+
+    .step {
+      position: relative;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .step.done {
+      border-color: var(--green-b);
+      background: var(--green-soft);
+    }
+
+    .step.current {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      margin: 0 auto 6px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--border);
+      color: var(--muted);
+    }
+
+    .step.done .step-dot {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .step.current .step-dot {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .step-lbl {
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .step-ts {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .quote-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    .quote-row:last-child {
+      border-bottom: 0;
+    }
+
+    .quote-total {
+      font-size: 18px;
+      font-weight: 800;
+      padding-top: 10px;
+      margin-top: 4px;
+      border-top: 2px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tl {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tl-item {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-2);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    .tl-item.ready {
+      border-left-color: var(--green);
+    }
+
+    .tl-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+
+    .tl-time {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .foot {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .lookup {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <div class="brand-icon">FD</div>
+        <span>FixDesk Repair Status</span>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button type="button" class="btn btn-icon" id="themeBtn" aria-label="Toggle theme">🌙</button>
+        <a class="btn" href="index.html">Staff Board</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Track Your Repair</h1>
+      <p>Enter the ticket code from your drop-off receipt to check live status, estimated pickup, and repair costs.</p>
+      <form id="lookupForm" class="lookup">
+        <input id="codeInput" type="text" maxlength="24" placeholder="FXD-2026-0002" required />
+        <button type="submit" class="btn btn-primary" id="searchBtn">Check Status</button>
+      </form>
+      <div class="samples">
+        <span>Try demo tickets:</span>
+        <button type="button" class="chip" data-sample="FXD-2026-0004">FXD-2026-0004 (Received)</button>
+        <button type="button" class="chip" data-sample="FXD-2026-0003">FXD-2026-0003 (Diagnosing)</button>
+        <button type="button" class="chip" data-sample="FXD-2026-0001">FXD-2026-0001 (Repairing)</button>
+        <button type="button" class="chip" data-sample="FXD-2026-0002">FXD-2026-0002 (Ready)</button>
+        <button type="button" class="chip" data-sample="FXD-2026-0010">FXD-2026-0010 (Collected)</button>
+      </div>
+    </section>
+
+    <div id="errBox" class="alert alert-err hidden"></div>
+    <div id="loading" class="card hidden" style="text-align: center; color: var(--muted);">
+      Fetching live status...
+    </div>
+
+    <div id="result" class="hidden">
+      <div id="statusBanner" class="alert"></div>
+
+      <section class="card">
+        <div class="top-meta">
+          <div>
+            <span class="code" id="tCode"></span>
+            <h2 class="item-title" id="tModel"></h2>
+            <div class="sub" id="tSub"></div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn" id="copyBtn">Copy Link</button>
+            <button type="button" class="btn" id="refreshBtn">↻ Refresh</button>
+          </div>
+        </div>
+
+        <div class="stepper" id="stepper"></div>
+
+        <div class="info-box">
+          <div class="lbl">Latest Shop Update</div>
+          <div id="tNote" style="font-weight: 600;"></div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <div class="lbl" style="margin-bottom: 10px;">Repair Details</div>
+          <div><strong>Reported Issue</strong></div>
+          <p id="tIssue" style="margin: 4px 0 12px; color: var(--muted);"></p>
+          <div class="info-box" style="margin-top: 0;">
+            <div class="lbl">Estimated Completion</div>
+            <div id="tEst" style="font-weight: 700;"></div>
+          </div>
+          <div class="lbl" style="margin: 18px 0 10px;">Progress Timeline</div>
+          <div class="tl" id="tTimeline"></div>
+        </section>
+
+        <section class="card">
+          <div class="lbl" style="margin-bottom: 10px;">Cost Breakdown</div>
+          <div id="tParts"></div>
+          <div class="quote-row" style="margin-top: 8px;">
+            <span>Parts Subtotal</span>
+            <strong id="tPartsCost"></strong>
+          </div>
+          <div class="quote-row">
+            <span>Labor</span>
+            <strong id="tLaborCost"></strong>
+          </div>
+          <div class="quote-total">
+            <span>Total</span>
+            <span id="tTotal" style="color: var(--primary);"></span>
+          </div>
+          <div class="sub" style="margin-top: 10px;">
+            Privacy protected — contact details and internal shop notes are hidden from this public view.
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="foot">Powered by FixDesk Repair Tracking</div>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const IS_DEV = ['5500', '5501', '5173'].includes(window.location.port);
+      const API_BASE = (() => {
+        if (window.FIXDESK_API_URL) return String(window.FIXDESK_API_URL).replace(/\/+$/, '');
+        const meta = document.querySelector('meta[name="api-base"]')?.content?.trim();
+        if (meta) return meta.replace(/\/+$/, '');
+        return window.location.protocol.startsWith('http') && !IS_DEV
+          ? `${window.location.origin}/api`
+          : 'http://localhost:5000/api';
+      })();
+
+      const DEV_ICON = {
+        phone: '📱',
+        laptop: '💻',
+        tablet: '📲',
+        vehicle: '🚗',
+        console: '🎮',
+        appliance: '🔌',
+        other: '🔧',
+      };
+
+      const STEPS = [
+        { key: 'received', label: 'Received', ts: 'received_at' },
+        { key: 'diagnosing', label: 'Diagnosing', ts: 'diagnosing_at' },
+        { key: 'repairing', label: 'Repairing', ts: 'repairing_at' },
+        { key: 'ready', label: 'Ready', ts: 'ready_at' },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      let currentCode = '';
+
+      function esc(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(val, cur = 'KES') {
+        const n = Number(val || 0);
+        try {
+          return new Intl.NumberFormat(undefined, {
+            style: 'currency',
+            currency: cur,
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2,
+          }).format(n);
+        } catch (_err) {
+          return `${cur} ${n.toFixed(2)}`;
+        }
+      }
+
+      function fmtDate(val) {
+        if (!val) return '';
+        const d = new Date(val);
+        return Number.isNaN(d.getTime())
+          ? ''
+          : d.toLocaleString(undefined, {
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_err) {
+            // Fall through to textarea copy
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_err) {
+          ok = false;
+        }
+        ta.remove();
+        return ok;
+      }
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('fixdesk_theme', theme);
+        $('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+      }
+
+      applyTheme(localStorage.getItem('fixdesk_theme') || 'light');
+      $('themeBtn').addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+      });
+
+      function getInitialCode() {
+        const queryCode = new URLSearchParams(window.location.search).get('code')?.trim();
+        if (queryCode) return queryCode.toUpperCase();
+        const match = window.location.pathname.match(/\/track\/([^/]+)\/?$/i);
+        return match ? decodeURIComponent(match[1]).toUpperCase() : '';
+      }
+
+      async function lookup(code) {
+        const cleaned = String(code || '').trim().toUpperCase();
+        if (!cleaned) return;
+        currentCode = cleaned;
+        $('codeInput').value = cleaned;
+        $('errBox').classList.add('hidden');
+        $('result').classList.add('hidden');
+        $('loading').classList.remove('hidden');
+
+        try {
+          const res = await fetch(`${API_BASE}/public/track/${encodeURIComponent(cleaned)}`);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.error || `Ticket lookup failed (${res.status}).`);
+          }
+          renderTicket(data.ticket);
+          $('loading').classList.add('hidden');
+          $('result').classList.remove('hidden');
+        } catch (err) {
+          $('loading').classList.add('hidden');
+          $('errBox').textContent = err.message.includes('Failed to fetch')
+            ? `Cannot reach FixDesk API at ${API_BASE}. Make sure server.js is running.`
+            : err.message;
+          $('errBox').classList.remove('hidden');
+        }
+      }
+
+      function renderTicket(t) {
+        document.title = `${t.ticket_code} - ${t.status_label} | FixDesk`;
+        $('tCode').textContent = t.ticket_code;
+        $('tModel').textContent = `${DEV_ICON[t.device_type] || '🔧'} ${t.item_model}`;
+        $('tSub').textContent = `Customer: ${t.customer_display_name} • Checked in ${fmtDate(t.received_at)}`;
+        $('tNote').textContent = t.public_notes || 'No update posted yet.';
+        $('tIssue').textContent = t.reported_issue;
+
+        $('tEst').textContent = t.is_collected
+          ? `Collected ${fmtDate(t.collected_at)}`
+          : t.is_ready_for_pickup
+            ? `Ready since ${fmtDate(t.ready_at)}`
+            : fmtDate(t.estimated_completion) || 'To be confirmed after diagnostics';
+
+        const banner = $('statusBanner');
+        if (t.is_ready_for_pickup) {
+          banner.className = 'alert alert-ready';
+          banner.textContent = `Your ${t.item_model} is ready for pickup! Total due: ${fmtMoney(t.total_cost, t.currency)}.`;
+        } else if (t.is_collected) {
+          banner.className = 'alert alert-collected';
+          banner.textContent = `Completed and collected on ${fmtDate(t.collected_at)}. Thank you for choosing FixDesk!`;
+        } else {
+          banner.className = 'alert alert-progress';
+          banner.textContent = `Current Status: ${t.status_label} — Step ${t.status_step} of 4`;
+        }
+
+        $('stepper').innerHTML = STEPS.map((s, idx) => {
+          const stepNum = idx + 1;
+          const isDone =
+            t.is_collected || stepNum < t.status_step || (stepNum === 4 && t.is_ready_for_pickup);
+          const isCurr = !t.is_collected && !isDone && stepNum === t.status_step;
+          return `
+            <div class="step ${isDone ? 'done' : isCurr ? 'current' : ''}">
+              <div class="step-dot">${isDone ? '✓' : stepNum}</div>
+              <div class="step-lbl">${s.label}</div>
+              <div class="step-ts">${esc(fmtDate(t[s.ts]) || (isCurr ? 'In progress' : 'Pending'))}</div>
+            </div>
+          `;
+        }).join('');
+
+        $('tParts').innerHTML =
+          !t.parts_summary || t.parts_summary.length === 0
+            ? '<div class="sub" style="margin-bottom: 6px;">No replacement parts billed yet.</div>'
+            : t.parts_summary
+                .map(
+                  (p) => `
+                  <div class="quote-row">
+                    <span>${esc(p.part_name)} × ${p.quantity}</span>
+                    <span>${fmtMoney(p.line_total, t.currency)}</span>
+                  </div>
+                `
+                )
+                .join('');
+
+        $('tPartsCost').textContent = fmtMoney(t.parts_cost, t.currency);
+        $('tLaborCost').textContent = fmtMoney(t.labor_cost, t.currency);
+        $('tTotal').textContent = fmtMoney(t.total_cost, t.currency);
+
+        const timelineNewestFirst = [...(t.timeline || [])].reverse();
+        $('tTimeline').innerHTML =
+          timelineNewestFirst.length === 0
+            ? '<div class="sub">No public updates recorded yet.</div>'
+            : timelineNewestFirst
+                .map(
+                  (h) => `
+                  <div class="tl-item ${h.to_status === 'ready' ? 'ready' : ''}">
+                    <div class="tl-top">
+                      <span>${esc(h.status_label)}</span>
+                      <span class="tl-time">${esc(fmtDate(h.created_at))}</span>
+                    </div>
+                    <div style="margin-top: 2px; font-size: 13px;">${esc(h.note || '')}</div>
+                  </div>
+                `
+                )
+                .join('');
+      }
+
+      $('lookupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = $('codeInput').value.trim().toUpperCase();
+        if (!code) return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('code', code);
+        window.history.replaceState({}, '', url.href);
+        lookup(code);
+      });
+
+      document.querySelectorAll('[data-sample]').forEach((b) => {
+        b.addEventListener('click', () => {
+          const code = b.dataset.sample;
+          const url = new URL(window.location.href);
+          url.searchParams.set('code', code);
+          window.history.replaceState({}, '', url.href);
+          lookup(code);
+        });
+      });
+
+      $('refreshBtn').addEventListener('click', () => {
+        if (currentCode) lookup(currentCode);
+      });
+
+      $('copyBtn').addEventListener('click', async () => {
+        const ok = await copyText(window.location.href);
+        $('copyBtn').textContent = ok ? 'Copied!' : 'Copy failed';
+        setTimeout(() => {
+          $('copyBtn').textContent = 'Copy Link';
+        }, 1800);
+      });
+
+      const initial = getInitialCode();
+      if (initial) lookup(initial);
+    })();
+  </script>
+</body>
+</html>
