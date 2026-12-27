@@ -2308,8 +2308,9 @@
             headers,
             body: opts.body && typeof opts.body === 'object' ? JSON.stringify(opts.body) : opts.body,
           });
-        } catch (_err) {
-          throw new Error(`Cannot reach FixDesk API at ${API_BASE}. Make sure server.js is running.`);
+} catch (err) {
+          console.error('FixDesk API fetch error:', opts.method || 'GET', `${API_BASE}${endpoint}`, err);
+          throw new Error(`Request blocked or failed at ${API_BASE} (${err.message}). Check server.js and the browser Console for CORS errors.`);
         }
 
         const data = await res.json().catch(() => ({}));
@@ -2895,6 +2896,7 @@
               });
               toast('Note posted.', 'ok');
               await openDetail(j.id, true);
+              await refreshAll();
             } catch (err) {
               toast(err.message, 'err');
             }
@@ -2915,6 +2917,7 @@
               await api(`/jobs/${j.id}/parts`, { method: 'POST', body: payload });
               toast('Part added.', 'ok');
               await openDetail(j.id, true);
+              await refreshAll();
             } catch (err) {
               toast(err.message, 'err');
             }
@@ -2928,6 +2931,7 @@
               await api(`/jobs/${j.id}/parts/${pid}`, { method: 'DELETE' });
               toast('Part removed.', 'ok');
               await openDetail(j.id, true);
+              await refreshAll();
             } catch (err) {
               toast(err.message, 'err');
             }

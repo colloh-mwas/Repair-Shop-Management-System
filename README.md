@@ -102,3 +102,18 @@ Add screenshots inside `screenshots/` and uncomment/update the paths below:
 ![FixDesk Public Customer Lookup](screenshots/track.png)
 ![Add New Jobs Modal](screenshots/new-job-modal.png)
 ```
+
+
+
+
+
+
+
+
+
+
+lets proceed to project 4, Day 4: Landlord & Rental Unit Manager
+- Backend: units (house no, rent amount, status), tenants, and payments (month, amount paid, payment ref, balance carried forward).
+- Frontend: Color-coded apartment grid (Paid, Partial, Arrears), monthly rent collection dashboard, and a clean printable rent receipt.
+- Portfolio Flex: Real-time calculation of total expected vs. collected rent for the current month.
+ this time lets try a different fullstack suggest the stack and lets get building
